@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "IBM Plex Sans Thai", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #080d16;
+    color: #e2e8f0;
+    font-family: var(--font-sans);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Signature hltrade2 hatched liquidation danger wall */
+.liq-wall {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(244, 63, 94, 0.34),
+    rgba(244, 63, 94, 0.34) 5px,
+    rgba(244, 63, 94, 0.14) 5px,
+    rgba(244, 63, 94, 0.14) 10px
+  );
+}
+
+/* Price flash animations */
+@keyframes flashUp {
+  0% {
+    color: #34d399;
+    text-shadow: 0 0 12px rgba(52, 211, 153, 0.55);
+  }
+  100% {
+    color: inherit;
+    text-shadow: none;
+  }
+}
+
+@keyframes flashDown {
+  0% {
+    color: #fb7185;
+    text-shadow: 0 0 12px rgba(251, 113, 133, 0.55);
+  }
+  100% {
+    color: inherit;
+    text-shadow: none;
+  }
+}
+
+.px-flash-up {
+  animation: flashUp 550ms ease-out;
+}
+
+.px-flash-down {
+  animation: flashDown 550ms ease-out;
+}
+
+dialog::backdrop {
+  background: rgba(4, 8, 16, 0.8);
+  backdrop-filter: blur(6px);
+}

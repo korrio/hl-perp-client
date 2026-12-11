@@ -1,0 +1,17 @@
+{
+  "name": "aegis-room",
+  "private": true,
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "infra:up": "docker-compose up -d",
+    "infra:down": "docker-compose down",
+    "infra:reset": "docker-compose down -v && docker-compose up -d",
+    "dev": "bun --filter '*' dev",
+    "dev:api": "bun --filter @aegis/api dev",
+    "dev:web": "bun --filter @aegis/web dev",
+    "dev:trade2": "bun --filter @aegis/trade2 dev",
+    "typecheck": "bun --filter '*' typecheck"
+  }
+}
